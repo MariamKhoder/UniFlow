@@ -1,0 +1,11 @@
+.shell {
+  min-height: 100vh;
+}
+
+.workspace {
+  margin-left: var(--sidebar-width);
+}
+
+.content {
+  padding: 32px 40px;
+}

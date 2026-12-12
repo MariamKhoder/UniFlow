@@ -29,9 +29,8 @@ export function AppProvider({ children }) {
         document.documentElement.setAttribute("data-theme", theme);
     }, [theme]);
 
-    // Fetch initial data
-    useEffect(() => {
-        const fetchData = async () => {
+    // Fetch initial data (also reused by the Dashboard retry button).
+    const reload = async () => {
             try {
                 setLoading(true);
                 setError(null);
@@ -54,9 +53,12 @@ export function AppProvider({ children }) {
             } finally {
                 setLoading(false);
             }
-        };
+    };
 
-        fetchData();
+    useEffect(() => {
+        reload();
+        // Initial load only. reload is also exposed for manual retries.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // Map resource names to their state setters
@@ -191,6 +193,7 @@ export function AppProvider({ children }) {
                 updateItem,
                 removeItem,
                 updateProfile,
+                reload,
             }}
         >
             {children}
