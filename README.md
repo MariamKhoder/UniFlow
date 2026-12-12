@@ -61,47 +61,57 @@ campus-flow/
 │
 ├── db.json
 ├── package.json
+├── package-lock.json
+├── index.html
 │
 └── src/
-│
-├── api/
-│   ├── axiosClient.js
-│   └── testApi.js
-│
-├── assets/
-│
-├── components/
-│   ├── common/
-│   │   ├── Button.jsx
-│   │   ├── ConfirmModal.jsx
-│   │   ├── ConfirmModal.module.css
-│   │   ├── Input.jsx
-│   │   └── Modal.jsx
-│   │
-│   └── layout/
-│       ├── MainLayout.jsx
-│       ├── Navbar.jsx
-│       ├── Sidebar.jsx
-│       └── .gitkeep
-│
-├── context/
-│   ├── AppContext.jsx
-│   └── .gitkeep
-│
-├── hooks/
-│
-├── pages/
-│   ├── Profile.jsx
-│   ├── Profile.module.css
-│   └── .gitkeep
-│
-├── routes/
-│
-├── services/
-│
-├── App.css
-|_ main.jsx
-└── index.css
+    │
+    ├── api/
+    │   ├── axiosClient.js
+    │   └── testApi.js
+    │
+    ├── assets/
+    │
+    ├── components/
+    │   ├── common/
+    │   │   ├── Button.jsx
+    │   │   ├── ConfirmModal.jsx
+    │   │   ├── ConfirmModal.module.css
+    │   │   ├── Input.jsx
+    │   │   └── Modal.jsx
+    │   │
+    │   └── layout/
+    │       ├── MainLayout.jsx
+    │       ├── Navbar.jsx
+    │       └── Sidebar.jsx
+    │
+    ├── context/
+    │   └── AppContext.jsx
+    │
+    ├── hooks/
+    │   └── useDashboardData.js
+    │
+    ├── pages/
+    │   ├── Dashboard/
+    │   │   └── ...
+    │   │
+    │   ├── Profile/
+    │   │   ├── Profile.jsx
+    │   │   └── Profile.module.css
+    │   │
+    │   └── NotFound/
+    │       └── ...
+    │
+    ├── routes/
+    │   ├── AppRoutes.jsx
+    │   └── Placeholder.jsx
+    │
+    ├── services/
+    │
+    ├── App.jsx
+    ├── App.css
+    ├── main.jsx
+    └── index.css
 
 ```
 
