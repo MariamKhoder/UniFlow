@@ -1,0 +1,96 @@
+.profilePage {
+    min-height: 100vh;
+    padding: 50px 20px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.profilePage h1 {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.themeControl {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    padding: 18px 22px;
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.profileForm {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.profileForm>div {
+    margin-bottom: 22px;
+}
+
+.profileForm label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profileForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    outline: none;
+}
+
+.profileForm input:focus {
+    border-color: var(--button-bg);
+}
+
+.profilePage button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.profilePage button:hover {
+    opacity: 0.85;
+}
+
+.profilePage button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .profilePage {
+        padding: 30px 15px;
+    }
+
+    .profileForm {
+        padding: 20px;
+    }
+
+    .themeControl {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
