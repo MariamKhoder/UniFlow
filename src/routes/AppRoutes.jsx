@@ -4,6 +4,7 @@ import Dashboard from '../pages/Dashboard/Dashboard'
 import NotFound from '../pages/NotFound/NotFound'
 import Profile from '../pages/Profile/Profile'
 import CoursesPage from '../pages/Courses/CoursesPage'
+import Tasks from '../pages/Tasks/Tasks'
 import Placeholder from './Placeholder'
 
 function AppRoutes() {
@@ -16,7 +17,7 @@ function AppRoutes() {
         {/* TODO at merge: replace Placeholder with the real pages from the other members */}
         <Route path="/courses" element={<CoursesPage />} />
         <Route path="/courses/:id" element={<Placeholder title="Course Details" />} />
-        <Route path="/tasks" element={<Placeholder title="Tasks" />} />
+        <Route path="/tasks" element={<Tasks />} />
         <Route path="/tasks/:id" element={<Placeholder title="Task Details" />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
