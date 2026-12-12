@@ -19,6 +19,38 @@
       "code": "CS302",
       "instructor": "Dr. Sara",
       "description": "Database Management Course"
+    },
+    {
+      "id": "3",
+      "name": "Human-Computer Interaction",
+      "code": "HCI201",
+      "instructor": "Dr. Sarah Mitchell",
+      "description": "Explore how people interact with technology, from research to thoughtful interfaces.",
+      "image": "/images/hci.png"
+    },
+    {
+      "id": "4",
+      "name": "Database Systems",
+      "code": "CS204",
+      "instructor": "Dr. Ahmed Hassan",
+      "description": "Learn relational design, SQL, and how data is stored and queried.",
+      "image": "/images/database.png"
+    },
+    {
+      "id": "5",
+      "name": "Web Development",
+      "code": "CS301",
+      "instructor": "Dr. Laila Farouk",
+      "description": "Build modern, responsive web apps with HTML, CSS, JavaScript, and React.",
+      "image": "/images/web.png"
+    },
+    {
+      "id": "6",
+      "name": "Data Structures & Algorithms",
+      "code": "CS210",
+      "instructor": "Dr. Omar Hassan",
+      "description": "Solve problems through efficient structures and algorithmic thinking.",
+      "image": "/images/dataStructure.png"
     }
   ],
   "tasks": [
