@@ -1,0 +1,46 @@
+{
+  "profile": {
+    "name": "aya Ahmed",
+    "email": "lma@example.com",
+    "university": "Menoufia University",
+    "theme": "light"
+  },
+  "courses": [
+    {
+      "id": "1",
+      "name": "React.js",
+      "code": "CS301",
+      "instructor": "Dr. Ahmed",
+      "description": "Frontend Development Course"
+    },
+    {
+      "id": "2",
+      "name": "Database",
+      "code": "CS302",
+      "instructor": "Dr. Sara",
+      "description": "Database Management Course"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Build Navbar",
+      "description": "Create a responsive navigation bar",
+      "courseId": "1",
+      "dueDate": "2026-12-20",
+      "priority": "High",
+      "status": "To Do",
+      "updatedAt": "2026-12-12T10:00:00"
+    },
+    {
+      "id": "2",
+      "title": "Database Assignment",
+      "description": "Complete database assignment",
+      "courseId": "2",
+      "dueDate": "2026-12-25",
+      "priority": "Medium",
+      "status": "In Progress",
+      "updatedAt": "2026-12-12T11:00:00"
+    }
+  ]
+}
