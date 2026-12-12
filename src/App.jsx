@@ -1,13 +1,8 @@
-
 import './App.css'
-import Profile from './pages/Profile'
+import AppRoutes from './routes/AppRoutes'
 
 function App() {
-  return (
-    <main>
-      <Profile />
-    </main>
-  )
+  return <AppRoutes />
 }
 
 export default App
