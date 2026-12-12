@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useApp } from '../../context/AppContext'
 import styles from './Profile.module.css'
 
@@ -9,18 +9,24 @@ const fromProfile = (profile) => ({
     major: profile?.major || '',
 })
 
+// Outer component: waits for the data. Inner component: builds the form once,
+// so changing the theme (which updates `profile`) does not erase unsaved typing.
 function Profile() {
-    const { profile, updateProfile, theme, toggleTheme } = useApp()
+    const { profile } = useApp()
 
-    const [formData, setFormData] = useState(fromProfile(null))
+    if (!profile) {
+        return <p>Loading profile...</p>
+    }
+
+    return <ProfileContent profile={profile} />
+}
+
+function ProfileContent({ profile }) {
+    const { updateProfile, theme, toggleTheme } = useApp()
+
+    const [formData, setFormData] = useState(() => fromProfile(profile))
     const [saving, setSaving] = useState(false)
     const [message, setMessage] = useState('')
-
-    useEffect(() => {
-        if (profile) {
-            setFormData(fromProfile(profile))
-        }
-    }, [profile])
 
     const handleChange = (e) => {
         const { name, value } = e.target
@@ -52,10 +58,6 @@ function Profile() {
         if (mode !== theme) toggleTheme()
     }
 
-    if (!profile) {
-        return <p>Loading profile...</p>
-    }
-
     return (
         <section className={styles.profilePage}>
             <h1 className={styles.title}>Your profile.</h1>
@@ -73,48 +75,22 @@ function Profile() {
                 <div className={styles.grid}>
                     <div className={styles.field}>
                         <label htmlFor="name">Full name</label>
-                        <input
-                            id="name"
-                            name="name"
-                            type="text"
-                            value={formData.name}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input id="name" name="name" type="text" value={formData.name} onChange={handleChange} required />
                     </div>
 
                     <div className={styles.field}>
                         <label htmlFor="email">Email address</label>
-                        <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input id="email" name="email" type="email" value={formData.email} onChange={handleChange} required />
                     </div>
 
                     <div className={styles.field}>
                         <label htmlFor="university">University</label>
-                        <input
-                            id="university"
-                            name="university"
-                            type="text"
-                            value={formData.university}
-                            onChange={handleChange}
-                        />
+                        <input id="university" name="university" type="text" value={formData.university} onChange={handleChange} />
                     </div>
 
                     <div className={styles.field}>
                         <label htmlFor="major">Major</label>
-                        <input
-                            id="major"
-                            name="major"
-                            type="text"
-                            value={formData.major}
-                            onChange={handleChange}
-                        />
+                        <input id="major" name="major" type="text" value={formData.major} onChange={handleChange} />
                     </div>
                 </div>
 
@@ -124,18 +100,10 @@ function Profile() {
                             {message}
                         </p>
                     )}
-                    <button
-                        type="button"
-                        className={styles.btn}
-                        onClick={handleCancel}
-                    >
+                    <button type="button" className={styles.btn} onClick={handleCancel}>
                         Cancel
                     </button>
-                    <button
-                        type="submit"
-                        className={`${styles.btn} ${styles.btnPrimary}`}
-                        disabled={saving}
-                    >
+                    <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`} disabled={saving}>
                         {saving ? 'Saving...' : 'Save changes'}
                     </button>
                 </div>
@@ -144,9 +112,7 @@ function Profile() {
             {/* Card 2: Appearance */}
             <section className={styles.card}>
                 <h2 className={styles.cardTitle}>Appearance</h2>
-                <p className={styles.cardHint}>
-                    Choose how UniFlow looks for you.
-                </p>
+                <p className={styles.cardHint}>Choose how UniFlow looks for you.</p>
 
                 <div className={styles.themeRow}>
                     <div>
