@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 6px;
   transition: box-shadow 0.2s, transform 0.2s;
@@ -70,5 +70,5 @@
 }
 
 .course-card__action:hover {
-  background: #eeeef0;
+    background: var(--line);
 }

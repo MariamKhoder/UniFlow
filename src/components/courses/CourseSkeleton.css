@@ -3,13 +3,13 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 6px;
 }
 
 .skeleton {
-  background: #ececee;
+  background: var(--line);
   border-radius: 4px;
   animation: pulse 1.4s ease-in-out infinite;
 }
