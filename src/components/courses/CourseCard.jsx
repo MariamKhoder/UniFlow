@@ -1,10 +1,12 @@
 import { useState, useRef, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './CourseCard.css'
 
 function CourseCard({ course, onEdit, onDelete }) {
-  const { name, code, instructor, description, image } = course
+  const { id, name, code, instructor, description, image } = course
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (!menuOpen) return
@@ -74,7 +76,13 @@ function CourseCard({ course, onEdit, onDelete }) {
         <h3 className="course-card__title">{name}</h3>
         <p className="course-card__instructor">{instructor}</p>
         <p className="course-card__description">{description}</p>
-        <button className="course-card__action">View course ↗</button>
+        <button
+          type="button"
+          className="course-card__action"
+          onClick={() => navigate(`/courses/${id}`)}
+        >
+          View course ↗
+        </button>
       </div>
     </article>
   )

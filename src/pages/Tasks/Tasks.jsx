@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { useApp } from '../../context/AppContext'
 import ConfirmModal from '../../components/common/ConfirmModal'
+import TaskFilters from '../../components/tasks/TaskFilters'
 import TaskCard from './TaskCard'
 import TaskForm from './TaskForm'
 import styles from './Tasks.module.css'
 
 const COLUMNS = ['To Do', 'In Progress', 'Completed']
+const EMPTY_FILTERS = { search: '', status: '', priority: '', courseId: '', sort: 'asc' }
 
 function Tasks() {
   // shared data and API functions come from the Context
@@ -14,6 +16,7 @@ function Tasks() {
   const [formData, setFormData] = useState(null) // null = form is closed
   const [taskToDelete, setTaskToDelete] = useState(null) // null = modal is closed
   const [message, setMessage] = useState('')
+  const [filters, setFilters] = useState(EMPTY_FILTERS) // search, filter and sort values
 
   // show a message, then hide it after 2.5 seconds
   const notify = (text) => {
@@ -63,6 +66,23 @@ function Tasks() {
 
   const openNewTask = (status) => setFormData({ status })
 
+  // search + filter, then sort by due date
+  const searchText = filters.search.trim().toLowerCase()
+
+  const visibleTasks = tasks
+    .filter(
+      (task) =>
+        task.title.toLowerCase().includes(searchText) &&
+        (!filters.status || task.status === filters.status) &&
+        (!filters.priority || task.priority === filters.priority) &&
+        (!filters.courseId || task.courseId === filters.courseId)
+    )
+    .sort((a, b) =>
+      filters.sort === 'asc'
+        ? a.dueDate.localeCompare(b.dueDate)
+        : b.dueDate.localeCompare(a.dueDate)
+    )
+
   if (loading) {
     return <p className={styles.state}>Loading tasks...</p>
   }
@@ -97,11 +117,16 @@ function Tasks() {
         </p>
       )}
 
-      {/* TODO: Member 5's Search / Filter / Sort component goes here */}
+      <TaskFilters
+        filters={filters}
+        courses={courses}
+        onChange={setFilters}
+        onClear={() => setFilters(EMPTY_FILTERS)}
+      />
 
       <div className={styles.board}>
         {COLUMNS.map((column) => {
-          const columnTasks = tasks.filter((task) => task.status === column)
+          const columnTasks = visibleTasks.filter((task) => task.status === column)
 
           return (
             <section
