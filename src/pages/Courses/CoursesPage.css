@@ -1,13 +1,20 @@
 .courses-page,
 .confirm-overlay {
-  --orange: #ff9500;
-  --orange-soft: #fff1dc;
-  --ink: #262626;
-  --muted: #666666;
-  --line: #ebebed;
-  --surface: #f7f7f8;
+  --orange: var(--brand);
+  --orange-soft: var(--brand-soft);
+  --ink: var(--text);
+  --muted: var(--text-light);
+  --line: var(--border);
+  --surface: var(--bg);
+  --card: var(--card-color);
   --danger: #a54f3f;
   --danger-soft: #fbeae7;
+}
+
+:root[data-theme="dark"] .courses-page,
+:root[data-theme="dark"] .confirm-overlay {
+  --danger: #e59a8c;
+  --danger-soft: #3a1f1a;
 }
 .courses-page h1,
 .courses-page h2,
@@ -51,7 +58,7 @@
   border: none;
   border-radius: 6px;
   background: var(--orange);
-  color: var(--ink);
+  color: #262626;
   font-family: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -63,7 +70,7 @@
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   font-family: inherit;
   font-size: 13px;
@@ -74,4 +81,79 @@
 .btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* ===== Responsive ===== */
+.course-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.courses-toolbar {
+  flex-wrap: wrap;
+}
+
+.modal-overlay,
+.confirm-overlay {
+  padding: 12px;
+}
+
+@media (max-width: 1024px) {
+  .courses-page {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .courses-page {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .courses-page__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .courses-page__header h1 {
+    font-size: 24px;
+  }
+
+  .courses-page__header .btn-primary {
+    width: 100%;
+  }
+
+  .courses-toolbar__search {
+    flex: 1 1 100%;
+  }
+
+  .state-card {
+    min-height: 320px;
+    padding: 24px;
+  }
+
+  .state-card__title {
+    font-size: 20px;
+  }
+
+  .modal,
+  .confirm {
+    padding: 16px;
+  }
+
+  .modal__footer {
+    flex-wrap: wrap;
+  }
+
+  .modal__footer span {
+    flex: 1 1 100%;
+  }
+
+  .modal__footer button,
+  .confirm__btn {
+    flex: 1;
+  }
+
+  .confirm__actions {
+    flex-wrap: wrap;
+  }
 }
