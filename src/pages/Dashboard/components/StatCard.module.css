@@ -33,3 +33,16 @@
   line-height: 20px;
   color: var(--text-muted);
 }
+
+@media (max-width: 520px) {
+  .card {
+    height: auto;
+    min-height: 116px;
+    padding: 14px 18px;
+  }
+
+  .value {
+    font-size: 38px;
+    line-height: 44px;
+  }
+}

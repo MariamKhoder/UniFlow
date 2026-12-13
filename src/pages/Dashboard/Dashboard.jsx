@@ -15,17 +15,16 @@ import RecentlyUpdated from './components/RecentlyUpdated'
 import EmptyState from './components/EmptyState'
 import styles from './Dashboard.module.css'
 
-const USER_NAME = 'Alex' // TODO: comes from Member 1's profile/context later
-
 function Dashboard() {
-  const { courses, tasks, loading, error, reload } = useDashboardData()
+  const { courses, tasks, profile, loading, error, reload } = useDashboardData()
+  const userName = profile?.name?.trim() || 'there'
   const today = startOfToday()
 
   const heading = (
     <div className={styles.heading}>
       <div>
         <h1>A little focus. A lot of possibility.</h1>
-        <p>Welcome back, {USER_NAME}. Let’s make room for what matters.</p>
+        <p>Welcome back, {userName}. Let’s make room for what matters.</p>
       </div>
       {/* TODO: open Member 4's "create task" modal. For now it goes to the tasks page */}
       <Link to="/tasks" className={styles.newTask}>

@@ -1,9 +1,9 @@
 {
   "profile": {
-    "name": "aya Ahmed",
+    "name": "Aya Ahmed",
     "email": "lma@example.com",
     "university": "Menoufia University",
-    "theme": "dark"
+    "theme": "light"
   },
   "courses": [
     {
@@ -71,8 +71,8 @@
       "courseId": "2",
       "dueDate": "2026-12-25",
       "priority": "Medium",
-      "status": "In Progress",
-      "updatedAt": "2026-12-12T11:00:00"
+      "status": "Completed",
+      "updatedAt": "2026-12-13T22:35:33.949Z"
     }
   ]
 }

@@ -11,9 +11,13 @@ const navItems = [
   { to: '/profile', label: 'Settings', icon: 'bi-gear' },
 ]
 
-function Sidebar() {
+function Sidebar({ isOpen = false, onNavigate }) {
   return (
-    <aside className={styles.sidebar}>
+    <aside
+      id="app-sidebar"
+      className={`${styles.sidebar} ${isOpen ? styles.open : ''}`}
+      aria-label="Main navigation"
+    >
       <div className={styles.brand}>
         <img src={logo} alt="" width={40} height={40} />
         <span className={styles.brandName}>UniFlow</span>
@@ -35,6 +39,7 @@ function Sidebar() {
             key={item.to}
             to={item.to}
             end={item.end}
+            onClick={onNavigate}
             className={({ isActive }) =>
               isActive ? `${styles.link} ${styles.active}` : styles.link
             }

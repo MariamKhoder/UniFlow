@@ -40,3 +40,24 @@
   line-height: 20px;
   color: var(--text-muted);
 }
+
+@media (max-width: 760px) {
+  .list {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .item {
+    flex: 1 1 calc(50% - 16px);
+  }
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: 16px;
+  }
+
+  .item {
+    flex-basis: 100%;
+  }
+}

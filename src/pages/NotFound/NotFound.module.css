@@ -76,3 +76,43 @@
   font-weight: 600;
   line-height: 20px;
 }
+
+@media (max-width: 600px) {
+  .page {
+    padding: 12px;
+  }
+
+  .surface {
+    min-height: calc(100vh - 24px);
+    border-radius: 16px;
+  }
+
+  .nav {
+    padding: 20px 18px;
+  }
+
+  .content {
+    padding: 0 18px 32px;
+    gap: 14px;
+  }
+
+  .mascot {
+    width: min(100%, 340px);
+  }
+
+  .title {
+    font-size: 27px;
+    line-height: 1.25;
+  }
+
+  .text {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 280px;
+    padding: 14px 18px;
+  }
+}

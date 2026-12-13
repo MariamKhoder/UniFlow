@@ -1,30 +1,87 @@
 .topbar {
-  height: var(--topbar-height);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: var(--topbar-height);
   padding: 0 40px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
 .title {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   font-size: 16px;
   font-weight: 600;
 }
 
 .user {
+  max-width: 42%;
   display: flex;
   align-items: center;
   gap: 8px;
   border: 0;
   background: none;
+  color: var(--text);
   font: inherit;
   font-size: 14px;
-  cursor: pointer;
+}
+
+.userName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .user i {
-  font-size: 14px;
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.menuButton {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    min-height: 68px;
+    padding: 0 24px;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    min-height: 60px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .title {
+    font-size: 15px;
+  }
+
+  .user {
+    max-width: 38%;
+    font-size: 13px;
+  }
 }
