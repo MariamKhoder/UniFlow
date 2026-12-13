@@ -1,0 +1,25 @@
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.high {
+  color: #d64545;
+  background: rgba(214, 69, 69, 0.14);
+}
+
+.medium,
+.progress,
+.completed {
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+}
+
+.low,
+.todo {
+  color: var(--text-muted);
+  background: rgba(128, 128, 128, 0.15);
+}

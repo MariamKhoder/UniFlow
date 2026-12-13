@@ -4,8 +4,9 @@ import Dashboard from '../pages/Dashboard/Dashboard'
 import NotFound from '../pages/NotFound/NotFound'
 import Profile from '../pages/Profile/Profile'
 import CoursesPage from '../pages/Courses/CoursesPage'
+import CourseDetails from '../pages/CourseDetails/CourseDetails'
 import Tasks from '../pages/Tasks/Tasks'
-import Placeholder from './Placeholder'
+import TaskDetails from '../pages/TaskDetails/TaskDetails'
 
 function AppRoutes() {
   return (
@@ -13,12 +14,10 @@ function AppRoutes() {
       {/* Pages that share the Sidebar + Navbar */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<Dashboard />} />
-
-        {/* TODO at merge: replace Placeholder with the real pages from the other members */}
         <Route path="/courses" element={<CoursesPage />} />
-        <Route path="/courses/:id" element={<Placeholder title="Course Details" />} />
+        <Route path="/courses/:id" element={<CourseDetails />} />
         <Route path="/tasks" element={<Tasks />} />
-        <Route path="/tasks/:id" element={<Placeholder title="Task Details" />} />
+        <Route path="/tasks/:id" element={<TaskDetails />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
 
