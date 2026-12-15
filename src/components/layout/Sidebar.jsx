@@ -3,7 +3,6 @@ import logo from '../../assets/logo.svg'
 import styles from './Sidebar.module.css'
 
 // One array = one source of truth for the links. Add a link here, it shows up.
-// `icon` is a Bootstrap Icons class name: https://icons.getbootstrap.com
 const navItems = [
   { to: '/', label: 'Overview', icon: 'bi-grid', end: true },
   { to: '/courses', label: 'My courses', icon: 'bi-book' },
@@ -29,7 +28,7 @@ function Sidebar({ isOpen = false, onNavigate }) {
           <strong>Fall semester</strong>
           <span>2026 · 2027</span>
         </div>
-        <i className={`bi bi-chevron-down ${styles.chevron}`} />
+        {/* <i className={`bi bi-chevron-down ${styles.chevron}`} /> */}
       </div>
 
       <nav className={styles.nav}>
