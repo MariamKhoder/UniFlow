@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { parseDate, formatDueDate } from '../dashboardUtils'
+import { formatDueDate } from '../dashboardUtils'
 import styles from './UpcomingDeadlines.module.css'
 
 function UpcomingDeadlines({ tasks, courses }) {
@@ -16,7 +16,7 @@ function UpcomingDeadlines({ tasks, courses }) {
 
       {tasks.map((task) => {
         const course = courses.find((c) => c.id === task.courseId)
-        const due = parseDate(task.dueDate)
+        const due = new Date(task.dueDate)
         return (
           <Link key={task.id} to={`/tasks/${task.id}`} className={styles.row}>
             <div className={styles.date}>

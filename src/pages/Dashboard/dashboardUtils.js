@@ -1,11 +1,3 @@
-// Pure helper functions: no React here, so they are easy to test and explain.
-
-// "2026-12-11" -> local Date (avoids the timezone shift of new Date("2026-12-11"))
-export function parseDate(str) {
-  const [y, m, d] = str.split('-').map(Number)
-  return new Date(y, m - 1, d)
-}
-
 export function isSameDay(a, b) {
   return (
     a.getFullYear() === b.getFullYear() &&
@@ -50,15 +42,15 @@ export function getDueThisWeek(tasks, today) {
   const end = new Date(today)
   end.setDate(today.getDate() + 7)
   return tasks.filter((t) => {
-    const due = parseDate(t.dueDate)
+    const due = new Date(t.dueDate)
     return normalizeStatus(t.status) !== 'completed' && due >= today && due <= end
   })
 }
 
 export function getUpcoming(tasks, today, limit = 3) {
   return tasks
-    .filter((t) => normalizeStatus(t.status) !== 'completed' && parseDate(t.dueDate) >= today)
-    .sort((a, b) => parseDate(a.dueDate) - parseDate(b.dueDate))
+    .filter((t) => normalizeStatus(t.status) !== 'completed' && new Date(t.dueDate) >= today)
+    .sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate))
     .slice(0, limit)
 }
 
@@ -69,7 +61,7 @@ export function getRecent(tasks, limit = 3) {
 }
 
 export function formatDueDate(str) {
-  return parseDate(str).toLocaleDateString('en-US', {
+  return new Date(str).toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',

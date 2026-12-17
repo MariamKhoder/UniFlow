@@ -1,4 +1,4 @@
-import { getWeekDays, isSameDay, parseDate } from '../dashboardUtils'
+import { getWeekDays, isSameDay } from '../dashboardUtils'
 import heroImage from '../../../assets/dashboard-hero.png'
 import styles from './WeeklyOverview.module.css'
 
@@ -24,7 +24,7 @@ function WeeklyOverview({ tasks, dueCount, today }) {
         <div className={styles.days}>
           {days.map((day, i) => {
             const hasDeadline = tasks.some(
-              (t) => t.status !== 'completed' && isSameDay(parseDate(t.dueDate), day),
+              (t) => t.status !== 'completed' && isSameDay(new Date(t.dueDate), day),
             )
             const isToday = isSameDay(day, today)
             return (

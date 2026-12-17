@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { statusMessage, timeAgo } from '../dashboardUtils'
+import { statusMessage, timeAgo ,normalizeStatus} from '../dashboardUtils'
 import styles from './RecentlyUpdated.module.css'
 
 function RecentlyUpdated({ tasks, courses }) {
@@ -13,7 +13,7 @@ function RecentlyUpdated({ tasks, courses }) {
             <Link key={task.id} to={`/tasks/${task.id}`} className={styles.item}>
               <p>{task.title}</p>
               <span>
-                {course?.code} · {statusMessage[task.status]} · {timeAgo(task.updatedAt)}
+                {course?.code} · {statusMessage[normalizeStatus(task.status)]} · {timeAgo(task.updatedAt)}
               </span>
             </Link>
           )
